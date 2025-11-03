@@ -2,21 +2,21 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mongo-deployment
-  labels:
-    app: mongo
+  labels: # label
+    app: mongodb
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: mongo
+      app: mongodb
   template:
     metadata:
-      labels:
-        app: mongo
+      labels: # label
+        app: mongodb
     spec:
       containers:
         - name: mongodb
-          image: mongo:7.0-rc
+          image: mongo:latest
           ports:
             - containerPort: 27017
           env:
@@ -34,11 +34,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: mongo-service
+  name: mongodb-service
 spec:
   selector:
-    app: mongo
+    app: mongodb
   ports:
     - protocol: TCP
-      port: 8080
+      port: 27017
       targetPort: 27017

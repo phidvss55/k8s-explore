@@ -1,6 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: mongo-config
+  name: mongo-configmap
 data:
   mongo-url: mongo-service
+  database_url: mongodb-service
