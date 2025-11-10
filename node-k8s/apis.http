@@ -1,0 +1,11 @@
+### Dashboard
+GET http://localhost:3000 HTTP/1.0
+
+---
+###
+GET http://10.43.114.30:3000 HTTP/1.0
+
+
+---
+### Pokemons 
+GET http://localhost:3000/pokemons

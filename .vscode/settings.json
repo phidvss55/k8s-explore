@@ -6,5 +6,6 @@
       "args": ["/k", "C:\\cmder\\vendor\\bin\\vscode_init.cmd"]
     }
   },
-  "terminal.integrated.defaultProfile.windows": "Cmder"
+  "terminal.integrated.defaultProfile.windows": "Cmder",
+  "cSpell.words": ["phidv", "pokemons"]
 }
