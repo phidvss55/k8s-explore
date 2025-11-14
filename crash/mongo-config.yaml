@@ -4,4 +4,4 @@ metadata:
   name: mongo-configmap
 data:
   mongo-url: mongo-service
-  database_url: mongodb-service
+  database_url: mongo-express-service

@@ -13,6 +13,7 @@
     "declarationMap": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
+    // "experimental"
 
     // Style Options
     // "noImplicitReturns": true,
