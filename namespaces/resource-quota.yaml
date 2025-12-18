@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: mem-cpu-quota
+  namespace: test-ci
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 2Gi  
