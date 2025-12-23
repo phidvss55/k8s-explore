@@ -1,3 +1,4 @@
+import { sleep } from "@/core/utils.js";
 import { type Request, type Response } from "express";
 
 interface PokemonType {
@@ -20,6 +21,19 @@ export class Pokemon {
         route: "/pokemons",
         handler: (req: Request, res: Response<PokemonType[]>) => {
           res.status(200).json(this.pokemons);
+        },
+      },
+      {
+        method: "get" as const,
+        route: "/threads",
+        handler: async (req: Request, res: Response<any>) => {
+          // sleep 10 seconds
+          await sleep(10000);
+
+          res.status(200).json({
+            success: true,
+            message: "hello from threads",
+          });
         },
       },
     ];

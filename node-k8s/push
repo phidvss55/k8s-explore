@@ -1,0 +1,11 @@
+t#!/bin/bash
+
+echo "Push node-k8s image"
+
+# tag
+docker tag phidinh/node-k8s phidinh/node-k8s:latest
+
+# push
+docker push phidinh/node-k8s:latest
+
+echo "Push node-k8s image done"

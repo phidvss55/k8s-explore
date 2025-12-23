@@ -1,0 +1,27 @@
+#!/bin/bash
+
+NAMESPACE="my-app"
+
+# 1. Create namespace
+echo "Creating namespace..."
+kubectl create namespace $NAMESPACE
+
+# 2. Set as default
+echo "Setting namespace as default..."
+kubectl config set-context --current --namespace=$NAMESPACE
+
+# 3. Apply deployment
+echo "Applying deployment..."
+kubectl apply -f deployment.yaml
+
+# 4. Wait for rollout
+echo "Waiting for deployment to complete..."
+kubectl rollout status deployment/node-app -n $NAMESPACE
+
+# 5. Show status
+echo "Current status:"
+kubectl get all -n $NAMESPACE
+
+# 6. Get service endpoint
+echo "Service endpoint:"
+kubectl get service node-app-service -n $NAMESPACE

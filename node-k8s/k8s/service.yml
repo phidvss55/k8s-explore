@@ -5,14 +5,15 @@ metadata:
   labels:
     app: node-docker-k8s-service
   name: node-docker-k8s-service
+  namespace: my-app
 spec:
-  ports:
-    - name: api-instance
-      port: 80
-      # protocol: TCP
-      targetPort: 3000
-      nodePort: 31060
   selector:
     app: node-docker-k8s
-  # type: LoadBalancer
-  type: NodePort
+  type: LoadBalancer
+  # type: NodePort
+  ports:
+    - name: api-instance
+      protocol: TCP
+      port: 5000
+      targetPort: 3000
+      nodePort: 31110

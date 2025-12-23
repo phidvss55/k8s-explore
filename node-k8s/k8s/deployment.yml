@@ -4,13 +4,13 @@ metadata:
   creationTimestamp: null
   labels:
     app: node-docker-k8s
-  name: node-docker-k8s
+  name: node-docker-k8s-deployment
+  namespace: my-app
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: node-docker-k8s
-  strategy: {}
   template:
     metadata:
       creationTimestamp: null
@@ -18,9 +18,8 @@ spec:
         app: node-docker-k8s
     spec:
       containers:
-        - image: phidv55/node-k8s:1.0
-          name: node-k8s
+        - name: node-k8s
+          image: phidinh/node-k8s:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
-          resources: {}
-status: {}

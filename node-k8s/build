@@ -1,0 +1,8 @@
+#!/bin/bash
+
+echo "Build node-k8s image"
+
+# docker build -t phidinh/node-k8s-v1 -f Dockerfile.dev .
+docker build -t phidinh/node-k8s -f Dockerfile .
+
+echo "Build node-k8s image done"

@@ -1,2 +1,10 @@
 node_modules
 Dockerfile
+
+apis.http
+.gitignore
+k8s
+
+# src
+dist
+.git

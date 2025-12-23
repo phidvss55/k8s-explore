@@ -1,47 +1,34 @@
 # Build stage
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
+
+WORKDIR /app
 
 # Enable corepack for pnpm
 RUN corepack enable
 
-# Set working directory
-WORKDIR /app
-
-# Copy package files
 COPY package.json pnpm-lock.yaml ./
 
-# Install dependencies
 RUN pnpm install --frozen-lockfile
 
-# Copy source code
+# Build app
 COPY . .
 
-# Build TypeScript code
 RUN pnpm run build
 
+
 # Production stage
-FROM node:20-alpine
-
-# Enable corepack for pnpm
-RUN corepack enable
-
-# Set working directory
+FROM node:22-alpine
 WORKDIR /app
 
-# Copy package files
-COPY package.json pnpm-lock.yaml ./
-
-# Install production dependencies only
-RUN pnpm install --prod --frozen-lockfile
+# Enable corepack for pnpm
+# RUN corepack enable
 
 # Copy built files from builder stage
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./package.json
 
-# Expose port
+ENV NODE_ENV=production
 EXPOSE 3000
 
-# Set NODE_ENV to production
-ENV NODE_ENV=production
-
-# Start the application
 CMD ["node", "dist/index.js"]

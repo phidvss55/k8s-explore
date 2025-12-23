@@ -3,6 +3,7 @@ import express, {
   type Request,
   type Response,
 } from "express";
+import { logging } from "./core/middleware.js";
 
 export type Route = {
   method: "get" | "post" | "put" | "delete" | "patch";
@@ -27,6 +28,7 @@ export class AppExpress {
 
   applyMiddleware() {
     this.app.use(express.json());
+    this.app.use(logging);
   }
 
   applyRoutes(routes: Route[]) {
