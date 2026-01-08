@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+# only show for replica set
+metadata:
+  name: replica-set3
+  labels:
+    app: app-replica-set3
+    tier: free
+    type: ts
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: app3
+  template:
+    metadata:
+      labels:
+        app: app3
+        project: demo
+    spec:
+      containers:
+        - name: simple-app3
+          image: vietaws/eks:v1  

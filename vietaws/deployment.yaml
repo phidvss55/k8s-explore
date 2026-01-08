@@ -1,0 +1,27 @@
+# key-value pair
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1-deploy
+  labels:
+    app: app1-my-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app1-pods
+  template:
+    metadata:
+      labels:
+        app: app1-pods
+    spec:
+      containers:
+        - name: simple-app1
+          image: vietaws/eks:v1
+          ports:
+            - containerPort: 8080
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 2
+      maxUnavailable: 1
