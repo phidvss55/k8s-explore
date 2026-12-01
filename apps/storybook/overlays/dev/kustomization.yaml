@@ -6,6 +6,7 @@ namespace: bkm4-dev-local
 resources:
   - ../../base
   - ingress.yaml
+  - middleware.yaml
 
 images:
   - name: deployment-images

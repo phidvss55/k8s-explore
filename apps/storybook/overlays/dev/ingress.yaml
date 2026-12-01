@@ -4,6 +4,7 @@ metadata:
   name: storybook-ingress
   annotations:
     traefik.ingress.kubernetes.io/router.priority: "100"
+    traefik.ingress.kubernetes.io/router.middlewares: bkm4-dev-local-storybook-strip-prefix@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:
