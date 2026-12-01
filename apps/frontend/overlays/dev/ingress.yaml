@@ -1,17 +1,17 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: mongo-ingress
-  namespace: my-namespace
+  name: frontend-ingress
 spec:
+  ingressClassName: traefik
   rules:
-    - host: dashboard.com
+    - host: localhost
       http:
         paths:
-          - path: /mongo
+          - path: /base
             pathType: Prefix
             backend:
               service:
-                name: mongo-service
+                name: frontend
                 port:
-                  number: 27017
+                  number: 3000

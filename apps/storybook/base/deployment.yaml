@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storybook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storybook
+  template:
+    metadata:
+      labels:
+        app: storybook
+    spec:
+      containers:
+        - name: storybook
+          image: phidv55/bkm4-storybook:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
